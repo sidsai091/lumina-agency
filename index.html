@@ -1,0 +1,788 @@
+<!--
+  aesthetic_dna: Premium Editorial Agency (Warm Light Mode)
+  ui_paradigm: Narrative Scroll Journey with Stacking Cards & Immersive Typography
+  palette_choice: Base off-white (#F8F6F1), Peach (#FFDAB9), Lavender (#E6E6FA), Charcoal (#1A1A1A) text, Energetic Vermilion CTA.
+-->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina | High-End Web Design Agency</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fonts: Syne (Headings) & Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        base: '#F8F6F1',
+                        dark: '#1A1A1A',
+                        peach: '#FFDAB9',
+                        lavender: '#E6E6FA',
+                        surface: 'rgba(255, 255, 255, 0.65)',
+                        'brand-accent': '#FF6B4A',
+                    },
+                    fontFamily: {
+                        syne: ['Syne', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'mesh-gradient': 'conic-gradient(from 180deg at 50% 50%, #FFDAB9 0deg, #E6E6FA 180deg, #FFE4E1 360deg)',
+                    },
+                    animation: {
+                        'marquee-left': 'marquee-left 30s linear infinite',
+                        'marquee-right': 'marquee-right 30s linear infinite',
+                        'blob-spin': 'blob-spin 20s infinite linear',
+                    },
+                    keyframes: {
+                        'marquee-left': {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        'marquee-right': {
+                            '0%': { transform: 'translateX(-50%)' },
+                            '100%': { transform: 'translateX(0)' },
+                        },
+                        'blob-spin': {
+                            '0%': { transform: 'rotate(0deg) scale(1)' },
+                            '50%': { transform: 'rotate(180deg) scale(1.1)' },
+                            '100%': { transform: 'rotate(360deg) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & Utilities */
+        body {
+            background-color: #F8F6F1;
+            color: #1A1A1A;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Outline Grid Pattern */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(26, 26, 26, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(26, 26, 26, 0.04) 1px, transparent 1px);
+            mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+            -webkit-mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+        }
+
+        /* Gradient Glow Border Generator for Sticky Cards */
+        .glow-border::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: inherit;
+            background: linear-gradient(135deg, #FFDAB9, #E6E6FA, rgba(255,255,255,0.5));
+            z-index: -1;
+            box-shadow: 0 0 20px rgba(255, 218, 185, 0.4);
+            transition: all 0.5s ease;
+            opacity: 0;
+        }
+        
+        .glow-border:hover::before {
+            opacity: 1;
+        }
+
+        /* Hide Scrollbar but keep functionality */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8F6F1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(26, 26, 26, 0.2);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(26, 26, 26, 0.4);
+        }
+
+        /* Glassmorphism exact tunings */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.03);
+        }
+
+        /* Fix for Safari Marquee Glitches */
+        .marquee-container {
+            contain: paint;
+            will-change: transform;
+        }
+    </style>
+</head>
+<body class="font-inter font-light">
+
+    <!-- Sticky Navigation -->
+    <nav class="fixed top-0 w-full z-50 transition-all duration-300 backdrop-blur-xl bg-base/70 border-b border-dark/5">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="font-syne font-bold text-2xl tracking-tight text-dark flex items-center gap-2">
+                <span class="w-4 h-4 rounded-full bg-gradient-to-br from-brand-accent to-peach shadow-[0_0_10px_rgba(255,107,74,0.5)]"></span>
+                Lumina.
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center gap-10 font-medium text-sm tracking-wide text-dark/70">
+                <a href="#services" class="hover:text-dark transition-colors">Services</a>
+                <a href="#work" class="hover:text-dark transition-colors">Work</a>
+                <a href="#studio" class="hover:text-dark transition-colors">Studio</a>
+            </div>
+
+            <!-- CTA -->
+            <a href="#contact" class="hidden md:inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-dark text-base border border-dark hover:bg-transparent hover:text-dark transition-all duration-300 font-medium text-sm">
+                Start a Project
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-2xl text-dark">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Macro: Spatial Environment (Hero) -->
+    <header class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden isolate">
+        
+        <!-- Grid Pattern Overlay -->
+        <div class="absolute inset-0 bg-grid-pattern pointer-events-none z-[-1]"></div>
+
+        <!-- Center Radial Glow -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-radial from-peach/40 to-transparent rounded-full blur-3xl pointer-events-none z-[-1]"></div>
+
+        <!-- Abstract Mesh Blob (Top Right) -->
+        <div class="absolute -top-[10%] -right-[5%] w-[500px] h-[500px] bg-mesh-gradient rounded-[40%_60%_70%_30%] blur-[80px] opacity-60 animate-blob-spin pointer-events-none z-[-1]"></div>
+        
+        <div class="max-w-6xl mx-auto px-6 md:px-12 text-center z-10 flex flex-col items-center">
+            
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-dark/10 bg-white/50 backdrop-blur-md mb-8 text-xs font-semibold uppercase tracking-widest text-dark/60">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-accent opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-accent"></span>
+                </span>
+                Accepting new clients for 2024
+            </div>
+
+            <h1 class="font-syne font-bold text-6xl md:text-8xl lg:text-[7rem] leading-[0.95] tracking-tighter text-dark mb-6">
+                Engineering <br>
+                <span class="relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-dark via-dark/80 to-dark/50">Digital Elegance.</span>
+            </h1>
+            
+            <p class="max-w-2xl text-lg md:text-xl text-dark/60 font-normal leading-relaxed mb-10">
+                We design and engineer bespoke web experiences that blur the line between highly functional software and deeply immersive narrative arc.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4 w-full justify-center">
+                <a href="#work" class="w-full sm:w-auto px-8 py-4 rounded-full bg-dark text-base text-lg font-medium hover:scale-105 transition-transform duration-300 flex items-center justify-center gap-2 group">
+                    Explore Work
+                    <i class="ph ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <a href="#services" class="w-full sm:w-auto px-8 py-4 rounded-full bg-transparent text-dark border border-dark/20 text-lg font-medium hover:bg-white/50 hover:border-dark/40 backdrop-blur-sm transition-all duration-300">
+                    Our Capabilities
+                </a>
+            </div>
+        </div>
+
+        <!-- Bottom scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-dark/40">
+            <span class="text-xs uppercase tracking-widest font-semibold">Scroll</span>
+            <div class="w-px h-10 bg-gradient-to-b from-dark/40 to-transparent"></div>
+        </div>
+    </header>
+
+    <!-- Keyword Marquee Strip -->
+    <div class="py-6 border-y border-dark/10 bg-white/40 backdrop-blur-md overflow-hidden flex items-center relative z-20">
+        <div class="marquee-container flex w-[200%] animate-marquee-left">
+            <!-- First Set -->
+            <div class="flex items-center justify-around w-1/2 font-syne font-bold text-xl md:text-2xl uppercase tracking-wider text-dark/80 whitespace-nowrap">
+                <span>Branding Architecture</span>
+                <span class="text-brand-accent/50">•</span>
+                <span>Spatial Web Design</span>
+                <span class="text-brand-accent/50">•</span>
+                <span>Technical SEO</span>
+                <span class="text-brand-accent/50">•</span>
+                <span>Immersive UX/UI</span>
+                <span class="text-brand-accent/50">•</span>
+                <span>Creative Development</span>
+                <span class="text-brand-accent/50">•</span>
+            </div>
+            <!-- Duplicate for seamless loop -->
+            <div class="flex items-center justify-around w-1/2 font-syne font-bold text-xl md:text-2xl uppercase tracking-wider text-dark/80 whitespace-nowrap" aria-hidden="true">
+                <span>Branding Architecture</span>
+                <span class="text-brand-accent/50">•</span>
+                <span>Spatial Web Design</span>
+                <span class="text-brand-accent/50">•</span>
+                <span>Technical SEO</span>
+                <span class="text-brand-accent/50">•</span>
+                <span>Immersive UX/UI</span>
+                <span class="text-brand-accent/50">•</span>
+                <span>Creative Development</span>
+                <span class="text-brand-accent/50">•</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Meso: Data Density (Sticky Stacking Services) -->
+    <section id="services" class="py-32 px-6 md:px-12 relative bg-grid-pattern">
+        
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-16">
+            
+            <!-- Sticky Context Panel (Left) -->
+            <div class="lg:w-1/3 w-full lg:sticky lg:top-32 self-start h-auto z-10">
+                <h2 class="font-syne font-bold text-4xl md:text-5xl tracking-tight text-dark mb-6">Mastery in <br>Execution.</h2>
+                <p class="text-dark/60 text-lg mb-8 leading-relaxed">
+                    We don't deal in templates. Every pixel is calculated, every animation is choreographed, and every line of code serves a commercial purpose. This is our process.
+                </p>
+                <div class="hidden lg:block w-16 h-1 bg-gradient-to-r from-peach to-brand-accent"></div>
+            </div>
+
+            <!-- Stacking Cards Container (Right) -->
+            <div class="lg:w-2/3 w-full relative flex flex-col" style="padding-bottom: 20vh;">
+                
+                <!-- Card 01 -->
+                <article class="sticky top-24 z-10 mb-8 glow-border relative transform transition-transform duration-500 ease-in-out hover:-translate-y-1">
+                    <div class="glass-panel p-10 md:p-14 rounded-3xl w-full h-[50vh] min-h-[400px] flex flex-col justify-between overflow-hidden relative">
+                        <!-- BG subtle element -->
+                        <div class="absolute -right-20 -top-20 w-64 h-64 bg-peach/20 rounded-full blur-3xl"></div>
+                        
+                        <div class="flex items-start justify-between relative z-10">
+                            <div class="w-16 h-16 rounded-2xl bg-white border border-dark/5 flex items-center justify-center text-3xl shadow-sm text-dark">
+                                <i class="ph-fill ph-bezier-curve"></i>
+                            </div>
+                            <span class="font-syne font-bold text-6xl text-dark/5">01</span>
+                        </div>
+                        
+                        <div class="relative z-10 mt-auto">
+                            <h3 class="font-syne font-bold text-3xl text-dark mb-4 filter drop-shadow-sm">Strategic Architecture</h3>
+                            <p class="text-dark/70 text-lg leading-relaxed max-w-lg">
+                                Mapping the digital ecosystem. We analyze user flows, define technical constraints, and architect a highly scalable wireframe before a single design element is crafted.
+                            </p>
+                            <ul class="mt-6 flex flex-wrap gap-2">
+                                <li class="px-3 py-1 rounded-full text-xs font-semibold bg-dark/5 text-dark/80">UX Research</li>
+                                <li class="px-3 py-1 rounded-full text-xs font-semibold bg-dark/5 text-dark/80">Information Architecture</li>
+                                <li class="px-3 py-1 rounded-full text-xs font-semibold bg-dark/5 text-dark/80">Wireframing</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 02 -->
+                <article class="sticky top-32 z-20 mb-8 glow-border relative transform transition-transform duration-500 ease-in-out hover:-translate-y-1">
+                    <div class="glass-panel p-10 md:p-14 rounded-3xl w-full h-[50vh] min-h-[400px] flex flex-col justify-between overflow-hidden relative" style="box-shadow: 0 -10px 40px rgba(0,0,0,0.05);">
+                         <!-- BG subtle element -->
+                         <div class="absolute -right-20 -top-20 w-64 h-64 bg-lavender/30 rounded-full blur-3xl"></div>
+                        
+                        <div class="flex items-start justify-between relative z-10">
+                            <div class="w-16 h-16 rounded-2xl bg-white border border-dark/5 flex items-center justify-center text-3xl shadow-sm text-dark">
+                                <i class="ph-fill ph-aperture"></i>
+                            </div>
+                            <span class="font-syne font-bold text-6xl text-dark/5">02</span>
+                        </div>
+                        
+                        <div class="relative z-10 mt-auto">
+                            <h3 class="font-syne font-bold text-3xl text-dark mb-4">Visual Direction</h3>
+                            <p class="text-dark/70 text-lg leading-relaxed max-w-lg">
+                                Establishing visual supremacy. We craft proprietary design systems, bespoke typography layouts, and immersive visual tension that commands high-end market positioning.
+                            </p>
+                            <ul class="mt-6 flex flex-wrap gap-2">
+                                <li class="px-3 py-1 rounded-full text-xs font-semibold bg-dark/5 text-dark/80">UI Design</li>
+                                <li class="px-3 py-1 rounded-full text-xs font-semibold bg-dark/5 text-dark/80">Motion Concepting</li>
+                                <li class="px-3 py-1 rounded-full text-xs font-semibold bg-dark/5 text-dark/80">Design Systems</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 03 -->
+                <article class="sticky top-40 z-30 mb-8 glow-border relative transform transition-transform duration-500 ease-in-out hover:-translate-y-1">
+                    <div class="glass-panel p-10 md:p-14 rounded-3xl w-full h-[50vh] min-h-[400px] flex flex-col justify-between overflow-hidden relative" style="box-shadow: 0 -10px 40px rgba(0,0,0,0.05);">
+                        <!-- BG subtle element -->
+                        <div class="absolute -right-20 -top-20 w-64 h-64 bg-brand-accent/10 rounded-full blur-3xl"></div>
+
+                        <div class="flex items-start justify-between relative z-10">
+                            <div class="w-16 h-16 rounded-2xl bg-white border border-dark/5 flex items-center justify-center text-3xl shadow-sm text-dark">
+                                <i class="ph-fill ph-code-block"></i>
+                            </div>
+                            <span class="font-syne font-bold text-6xl text-dark/5">03</span>
+                        </div>
+                        
+                        <div class="relative z-10 mt-auto">
+                            <h3 class="font-syne font-bold text-3xl text-dark mb-4">Creative Engineering</h3>
+                            <p class="text-dark/70 text-lg leading-relaxed max-w-lg">
+                                Translating design into living architecture. We utilize modern frameworks to build lightning-fast, natively fluid front-end experiences with complex scroll interactions.
+                            </p>
+                            <ul class="mt-6 flex flex-wrap gap-2">
+                                <li class="px-3 py-1 rounded-full text-xs font-semibold bg-dark/5 text-dark/80">React & Next.js</li>
+                                <li class="px-3 py-1 rounded-full text-xs font-semibold bg-dark/5 text-dark/80">WebGL & Canvas</li>
+                                <li class="px-3 py-1 rounded-full text-xs font-semibold bg-dark/5 text-dark/80">Creative CSS</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                 <!-- Card 04 -->
+                 <article class="sticky top-48 z-40 glow-border relative transform transition-transform duration-500 ease-in-out hover:-translate-y-1">
+                    <div class="glass-panel border-b-0 rounded-b-none md:rounded-b-3xl md:border-b p-10 md:p-14 rounded-t-3xl w-full h-[50vh] min-h-[400px] flex flex-col justify-between overflow-hidden relative" style="box-shadow: 0 -15px 50px rgba(0,0,0,0.08);">
+                        <div class="absolute -left-20 -bottom-20 w-64 h-64 bg-peach/30 rounded-full blur-3xl"></div>
+                        
+                        <div class="flex items-start justify-between relative z-10">
+                            <div class="w-16 h-16 rounded-2xl bg-dark text-base border border-dark/5 flex items-center justify-center text-3xl shadow-lg">
+                                <i class="ph-fill ph-rocket-launch"></i>
+                            </div>
+                            <span class="font-syne font-bold text-6xl text-dark/5">04</span>
+                        </div>
+                        
+                        <div class="relative z-10 mt-auto">
+                            <h3 class="font-syne font-bold text-3xl text-dark mb-4">Deployment & Search</h3>
+                            <p class="text-dark/70 text-lg leading-relaxed max-w-lg">
+                                A beautiful site is useless unseen. We optimize the build for strict Core Web Vitals and architect a highly semantic technical SEO foundation for market dominance.
+                            </p>
+                            <ul class="mt-6 flex flex-wrap gap-2">
+                                <li class="px-3 py-1 rounded-full text-xs font-semibold bg-dark/5 text-dark/80">Technical SEO</li>
+                                <li class="px-3 py-1 rounded-full text-xs font-semibold bg-dark/5 text-dark/80">Performance Auditing</li>
+                                <li class="px-3 py-1 rounded-full text-xs font-semibold bg-dark/5 text-dark/80">Analytics Config</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Rows (Asymmetrical Glassmorphism) -->
+    <section id="work" class="py-32 relative bg-base">
+        <!-- Vertical structural line -->
+        <div class="absolute left-1/2 top-0 bottom-0 w-px bg-dark/5 hidden lg:block"></div>
+
+        <div class="max-w-7xl mx-auto px-6 md:px-12 mb-20 text-center relative z-10">
+            <h2 class="font-syne font-bold text-5xl md:text-7xl tracking-tighter text-dark mb-4">Selected Ledger.</h2>
+            <p class="text-dark/50 text-lg max-w-xl mx-auto">A curation of high-impact digital products engineered for industry leaders and disruptive challengers.</p>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col gap-32">
+            
+            <!-- Project 01 -->
+            <div class="flex flex-col lg:flex-row items-center gap-16 group">
+                <!-- Image Wrapper -->
+                <div class="w-full lg:w-[60%] relative">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-peach/40 to-transparent blur-2xl -z-10 rounded-full translate-x-10 translate-y-10 group-hover:translate-x-0 group-hover:translate-y-0 transition-transform duration-700"></div>
+                    <a href="#" class="block glass-panel p-4 md:p-6 rounded-3xl overflow-hidden relative">
+                        <div class="overflow-hidden rounded-2xl bg-dark/5 relative">
+                            <!-- Overlay structure mimicking a browser window -->
+                            <div class="absolute top-0 left-0 w-full h-10 bg-white/10 backdrop-blur-sm border-b border-white/20 flex items-center px-4 gap-2 z-10">
+                                <div class="w-2.5 h-2.5 rounded-full bg-dark/20"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-dark/20"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-dark/20"></div>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop" alt="Abstract architectural rendering showing clean lines and minimal tension" class="w-full aspect-[4/3] object-cover filter brightness-[0.95] contrast-[1.05] group-hover:scale-105 transition-transform duration-1000 ease-out">
+                        </div>
+                    </a>
+                </div>
+                <!-- Content -->
+                <div class="w-full lg:w-[40%] flex flex-col justify-center">
+                    <div class="flex items-center gap-4 mb-6">
+                        <span class="text-sm font-semibold tracking-widest uppercase text-dark/40">Fintech</span>
+                        <div class="h-px flex-1 bg-dark/10"></div>
+                        <span class="font-syne font-bold text-dark/20 text-2xl">2024</span>
+                    </div>
+                    <h3 class="font-syne font-bold text-4xl md:text-5xl text-dark mb-6 group-hover:text-brand-accent transition-colors duration-300">Aura Protocol</h3>
+                    <p class="text-dark/60 text-lg leading-relaxed mb-8">
+                        Redefining institutional wealth management through an aggressively reductive interface. We built a data-dense terminal that feels as fluid as consumer software.
+                    </p>
+                    <a href="#" class="inline-flex items-center gap-2 font-semibold text-dark hover:text-brand-accent transition-colors w-fit border-b border-dark/20 hover:border-brand-accent pb-1">
+                        View Case Study <i class="ph-bold ph-arrow-up-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Project 02 (Reverse) -->
+            <div class="flex flex-col lg:flex-row-reverse items-center gap-16 group">
+                <!-- Image Wrapper -->
+                <div class="w-full lg:w-[60%] relative">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-lavender/50 to-transparent blur-2xl -z-10 rounded-full -translate-x-10 translate-y-10 group-hover:translate-x-0 group-hover:translate-y-0 transition-transform duration-700"></div>
+                    <a href="#" class="block glass-panel p-4 md:p-6 rounded-3xl overflow-hidden relative">
+                        <div class="overflow-hidden rounded-2xl bg-dark/5 relative">
+                             <div class="absolute top-0 left-0 w-full h-10 bg-white/10 backdrop-blur-sm border-b border-white/20 flex items-center px-4 gap-2 z-10">
+                                <div class="w-2.5 h-2.5 rounded-full bg-dark/20"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-dark/20"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-dark/20"></div>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?q=80&w=2670&auto=format&fit=crop" alt="High-end skincare product showcasing premium packaging and soft lighting" class="w-full aspect-[4/3] object-cover filter brightness-[0.95] contrast-[1.05] group-hover:scale-105 transition-transform duration-1000 ease-out">
+                        </div>
+                    </a>
+                </div>
+                <!-- Content -->
+                <div class="w-full lg:w-[40%] flex flex-col justify-center">
+                    <div class="flex items-center gap-4 mb-6">
+                        <span class="text-sm font-semibold tracking-widest uppercase text-dark/40">E-Commerce</span>
+                        <div class="h-px flex-1 bg-dark/10"></div>
+                        <span class="font-syne font-bold text-dark/20 text-2xl">2023</span>
+                    </div>
+                    <h3 class="font-syne font-bold text-4xl md:text-5xl text-dark mb-6 group-hover:text-brand-accent transition-colors duration-300">Lumina Botanicals</h3>
+                    <p class="text-dark/60 text-lg leading-relaxed mb-8">
+                        A headless Shopify architecture wrapped in a spatial, sensory-driven frontend. Translating the physical tactility of luxury skincare into native web interactions.
+                    </p>
+                    <a href="#" class="inline-flex items-center gap-2 font-semibold text-dark hover:text-brand-accent transition-colors w-fit border-b border-dark/20 hover:border-brand-accent pb-1">
+                        View Case Study <i class="ph-bold ph-arrow-up-right"></i>
+                    </a>
+                </div>
+            </div>
+
+             <!-- Project 03 -->
+             <div class="flex flex-col lg:flex-row items-center gap-16 group">
+                <!-- Image Wrapper -->
+                <div class="w-full lg:w-[60%] relative">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-brand-accent/20 to-transparent blur-2xl -z-10 rounded-full translate-x-0 translate-y-10 group-hover:translate-x-0 group-hover:translate-y-0 transition-transform duration-700"></div>
+                    <a href="#" class="block glass-panel p-4 md:p-6 rounded-3xl overflow-hidden relative">
+                        <div class="overflow-hidden rounded-2xl bg-dark/5 relative">
+                             <div class="absolute top-0 left-0 w-full h-10 bg-white/10 backdrop-blur-sm border-b border-white/20 flex items-center px-4 gap-2 z-10">
+                                <div class="w-2.5 h-2.5 rounded-full bg-dark/20"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-dark/20"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-dark/20"></div>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2670&auto=format&fit=crop" alt="Retro futuristic gaming or tech setup highlighting deep colors" class="w-full aspect-[4/3] object-cover filter brightness-[0.95] contrast-[1.05] group-hover:scale-105 transition-transform duration-1000 ease-out">
+                        </div>
+                    </a>
+                </div>
+                <!-- Content -->
+                <div class="w-full lg:w-[40%] flex flex-col justify-center">
+                    <div class="flex items-center gap-4 mb-6">
+                        <span class="text-sm font-semibold tracking-widest uppercase text-dark/40">SaaS / Web3</span>
+                        <div class="h-px flex-1 bg-dark/10"></div>
+                        <span class="font-syne font-bold text-dark/20 text-2xl">2024</span>
+                    </div>
+                    <h3 class="font-syne font-bold text-4xl md:text-5xl text-dark mb-6 group-hover:text-brand-accent transition-colors duration-300">Vortex Systems</h3>
+                    <p class="text-dark/60 text-lg leading-relaxed mb-8">
+                        Building the visual language for the next generation of decentralized storage. Dark-mode brutalism meets highly complex real-time data visualization via WebGL.
+                    </p>
+                    <a href="#" class="inline-flex items-center gap-2 font-semibold text-dark hover:text-brand-accent transition-colors w-fit border-b border-dark/20 hover:border-brand-accent pb-1">
+                        View Case Study <i class="ph-bold ph-arrow-up-right"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+        
+        <div class="mt-32 text-center">
+            <a href="#" class="inline-flex items-center justify-center px-10 py-4 rounded-full border border-dark text-dark font-medium hover:bg-dark hover:text-base transition-all duration-300 text-lg group">
+                View Full Archive
+                <i class="ph ph-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Social Proof (Dual Marquee) -->
+    <section class="py-24 overflow-hidden bg-white/30 backdrop-blur-xl border-y border-dark/5">
+        <div class="max-w-7xl mx-auto px-6 mb-16 text-center">
+             <h2 class="font-syne font-bold text-3xl md:text-4xl tracking-tight text-dark">Whispers in the industry.</h2>
+        </div>
+
+        <div class="flex flex-col gap-8">
+            <!-- Row 1: Left Scroll -->
+            <div class="marquee-container flex w-[200%] md:w-[150%] lg:w-[120%] animate-marquee-left gap-8 pl-8 hover:[animation-play-state:paused]">
+                <!-- Item Set -->
+                <div class="flex gap-8">
+                    <!-- Testimonial Form -->
+                    <div class="w-[400px] bg-white p-8 rounded-3xl shadow-[0_10px_40px_rgba(0,0,0,0.03)] border border-dark/5 shrink-0">
+                        <div class="flex items-center gap-1 text-brand-accent mb-6 text-xl">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                        </div>
+                        <p class="text-dark/80 text-lg mb-8 leading-relaxed font-medium">"Lumina completely re-engineered our digital presence. The site doesn't just look expensive; it functionally converts at double our previous rate."</p>
+                        <div class="flex items-center gap-4 border-t border-dark/5 pt-6 relative">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=256&auto=format&fit=crop" alt="Sarah J., CEO" class="w-12 h-12 rounded-full object-cover grayscale">
+                            <div>
+                                <h4 class="font-syne font-bold text-dark">Marcus Thorne</h4>
+                                <span class="text-xs font-semibold text-dark/40 uppercase tracking-wider">CEO, Aura Protocol</span>
+                            </div>
+                            <!-- Quotation mark bg -->
+                             <i class="ph-fill ph-quotes text-5xl absolute right-0 top-6 text-dark/5 pointer-events-none"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="w-[400px] bg-white p-8 rounded-3xl shadow-[0_10px_40px_rgba(0,0,0,0.03)] border border-dark/5 shrink-0">
+                        <div class="flex items-center gap-1 text-brand-accent mb-6 text-xl">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                        </div>
+                        <p class="text-dark/80 text-lg mb-8 leading-relaxed font-medium">"Their understanding of spatial design and animation is unmatched. Working with them felt less like an agency and more like hiring a high-end architectural firm."</p>
+                        <div class="flex items-center gap-4 border-t border-dark/5 pt-6 relative">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=256&auto=format&fit=crop" alt="Elena R., CMO" class="w-12 h-12 rounded-full object-cover grayscale">
+                            <div>
+                                <h4 class="font-syne font-bold text-dark">Elena Rostova</h4>
+                                <span class="text-xs font-semibold text-dark/40 uppercase tracking-wider">CMO, Lumina Botanicals</span>
+                            </div>
+                            <i class="ph-fill ph-quotes text-5xl absolute right-0 top-6 text-dark/5 pointer-events-none"></i>
+                        </div>
+                    </div>
+
+                    <div class="w-[400px] bg-white p-8 rounded-3xl shadow-[0_10px_40px_rgba(0,0,0,0.03)] border border-dark/5 shrink-0">
+                        <div class="flex items-center gap-1 text-brand-accent mb-6 text-xl">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                        </div>
+                        <p class="text-dark/80 text-lg mb-8 leading-relaxed font-medium">"We gave them a fundamentally broken user flow, and they returned an ecosystem that is a joy to navigate. Absolute masters of their craft."</p>
+                        <div class="flex items-center gap-4 border-t border-dark/5 pt-6 relative">
+                            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=256&auto=format&fit=crop" alt="David L., Founder" class="w-12 h-12 rounded-full object-cover grayscale">
+                            <div>
+                                <h4 class="font-syne font-bold text-dark">David Lin</h4>
+                                <span class="text-xs font-semibold text-dark/40 uppercase tracking-wider">Founder, Vortex Systems</span>
+                            </div>
+                            <i class="ph-fill ph-quotes text-5xl absolute right-0 top-6 text-dark/5 pointer-events-none"></i>
+                        </div>
+                    </div>
+                </div>
+                <!-- Duplicate for loop -->
+                <div class="flex gap-8" aria-hidden="true">
+                    <div class="w-[400px] bg-white p-8 rounded-3xl shadow-[0_10px_40px_rgba(0,0,0,0.03)] border border-dark/5 shrink-0">
+                        <div class="flex items-center gap-1 text-brand-accent mb-6 text-xl">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                        </div>
+                        <p class="text-dark/80 text-lg mb-8 leading-relaxed font-medium">"Lumina completely re-engineered our digital presence. The site doesn't just look expensive; it functionally converts at double our previous rate."</p>
+                        <div class="flex items-center gap-4 border-t border-dark/5 pt-6 relative">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=256&auto=format&fit=crop" alt="Sarah J., CEO" class="w-12 h-12 rounded-full object-cover grayscale">
+                            <div>
+                                <h4 class="font-syne font-bold text-dark">Marcus Thorne</h4>
+                                <span class="text-xs font-semibold text-dark/40 uppercase tracking-wider">CEO, Aura Protocol</span>
+                            </div>
+                             <i class="ph-fill ph-quotes text-5xl absolute right-0 top-6 text-dark/5 pointer-events-none"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="w-[400px] bg-white p-8 rounded-3xl shadow-[0_10px_40px_rgba(0,0,0,0.03)] border border-dark/5 shrink-0">
+                        <div class="flex items-center gap-1 text-brand-accent mb-6 text-xl">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                        </div>
+                        <p class="text-dark/80 text-lg mb-8 leading-relaxed font-medium">"Their understanding of spatial design and animation is unmatched. Working with them felt less like an agency and more like hiring a high-end architectural firm."</p>
+                        <div class="flex items-center gap-4 border-t border-dark/5 pt-6 relative">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=256&auto=format&fit=crop" alt="Elena R., CMO" class="w-12 h-12 rounded-full object-cover grayscale">
+                            <div>
+                                <h4 class="font-syne font-bold text-dark">Elena Rostova</h4>
+                                <span class="text-xs font-semibold text-dark/40 uppercase tracking-wider">CMO, Lumina Botanicals</span>
+                            </div>
+                            <i class="ph-fill ph-quotes text-5xl absolute right-0 top-6 text-dark/5 pointer-events-none"></i>
+                        </div>
+                    </div>
+
+                    <div class="w-[400px] bg-white p-8 rounded-3xl shadow-[0_10px_40px_rgba(0,0,0,0.03)] border border-dark/5 shrink-0">
+                        <div class="flex items-center gap-1 text-brand-accent mb-6 text-xl">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                        </div>
+                        <p class="text-dark/80 text-lg mb-8 leading-relaxed font-medium">"We gave them a fundamentally broken user flow, and they returned an ecosystem that is a joy to navigate. Absolute masters of their craft."</p>
+                        <div class="flex items-center gap-4 border-t border-dark/5 pt-6 relative">
+                            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=256&auto=format&fit=crop" alt="David L., Founder" class="w-12 h-12 rounded-full object-cover grayscale">
+                            <div>
+                                <h4 class="font-syne font-bold text-dark">David Lin</h4>
+                                <span class="text-xs font-semibold text-dark/40 uppercase tracking-wider">Founder, Vortex Systems</span>
+                            </div>
+                            <i class="ph-fill ph-quotes text-5xl absolute right-0 top-6 text-dark/5 pointer-events-none"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2: Right Scroll (Offset starting point via flex structure and reversed animation) -->
+             <div class="marquee-container flex w-[200%] md:w-[150%] lg:w-[120%] animate-marquee-right gap-8 pl-8 hover:[animation-play-state:paused]" style="transform: translateX(-50%);">
+                <!-- Data set reused for density, layout flipped -->
+                 <div class="flex gap-8">
+                     <div class="w-[400px] bg-white p-8 rounded-3xl shadow-[0_10px_40px_rgba(0,0,0,0.03)] border border-dark/5 shrink-0">
+                        <p class="text-dark/80 text-lg mb-8 leading-relaxed font-medium italic">"The ROI on the rebrand paid for itself within the first 30 days of launch. Extraordinary vision and flawless execution."</p>
+                        <div class="flex items-center justify-end gap-4 border-t border-dark/5 pt-6 text-right relative">
+                            <i class="ph-fill ph-quotes text-5xl absolute left-0 top-6 text-dark/5 pointer-events-none transform -scale-x-100"></i>
+                            <div>
+                                <h4 class="font-syne font-bold text-dark">Jessica Alba</h4>
+                                <span class="text-xs font-semibold text-dark/40 uppercase tracking-wider">VP Product, Fintech UX</span>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-peach/50 flex items-center justify-center font-syne font-bold text-brand-accent">JA</div>
+                        </div>
+                    </div>
+                     <div class="w-[400px] bg-white p-8 rounded-3xl shadow-[0_10px_40px_rgba(0,0,0,0.03)] border border-dark/5 shrink-0">
+                        <p class="text-dark/80 text-lg mb-8 leading-relaxed font-medium italic">"They don't just build sites; they build digital empires. The technical SEO foundation alone skyrocketed our organic traffic."</p>
+                        <div class="flex items-center justify-end gap-4 border-t border-dark/5 pt-6 text-right relative">
+                             <i class="ph-fill ph-quotes text-5xl absolute left-0 top-6 text-dark/5 pointer-events-none transform -scale-x-100"></i>
+                            <div>
+                                <h4 class="font-syne font-bold text-dark">Tom Harris</h4>
+                                <span class="text-xs font-semibold text-dark/40 uppercase tracking-wider">Director, E-Comm Co.</span>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-lavender/50 flex items-center justify-center font-syne font-bold text-brand-accent">TH</div>
+                        </div>
+                    </div>
+                    <div class="w-[400px] bg-white p-8 rounded-3xl shadow-[0_10px_40px_rgba(0,0,0,0.03)] border border-dark/5 shrink-0">
+                        <p class="text-dark/80 text-lg mb-8 leading-relaxed font-medium italic">"Professional, avant-garde, and mathematically precise in their coding. A rare combination of high art and hardcore engineering."</p>
+                        <div class="flex items-center justify-end gap-4 border-t border-dark/5 pt-6 text-right relative">
+                             <i class="ph-fill ph-quotes text-5xl absolute left-0 top-6 text-dark/5 pointer-events-none transform -scale-x-100"></i>
+                            <div>
+                                <h4 class="font-syne font-bold text-dark">Maya Patel</h4>
+                                <span class="text-xs font-semibold text-dark/40 uppercase tracking-wider">Lead Architect, Web3 DAO</span>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-brand-accent/20 flex items-center justify-center font-syne font-bold text-brand-accent">MP</div>
+                        </div>
+                    </div>
+                 </div>
+                 <!-- Duplicate -->
+                  <div class="flex gap-8" aria-hidden="true">
+                     <div class="w-[400px] bg-white p-8 rounded-3xl shadow-[0_10px_40px_rgba(0,0,0,0.03)] border border-dark/5 shrink-0">
+                        <p class="text-dark/80 text-lg mb-8 leading-relaxed font-medium italic">"The ROI on the rebrand paid for itself within the first 30 days of launch. Extraordinary vision and flawless execution."</p>
+                        <div class="flex items-center justify-end gap-4 border-t border-dark/5 pt-6 text-right relative">
+                             <i class="ph-fill ph-quotes text-5xl absolute left-0 top-6 text-dark/5 pointer-events-none transform -scale-x-100"></i>
+                            <div>
+                                <h4 class="font-syne font-bold text-dark">Jessica Alba</h4>
+                                <span class="text-xs font-semibold text-dark/40 uppercase tracking-wider">VP Product, Fintech UX</span>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-peach/50 flex items-center justify-center font-syne font-bold text-brand-accent">JA</div>
+                        </div>
+                    </div>
+                     <div class="w-[400px] bg-white p-8 rounded-3xl shadow-[0_10px_40px_rgba(0,0,0,0.03)] border border-dark/5 shrink-0">
+                        <p class="text-dark/80 text-lg mb-8 leading-relaxed font-medium italic">"They don't just build sites; they build digital empires. The technical SEO foundation alone skyrocketed our organic traffic."</p>
+                        <div class="flex items-center justify-end gap-4 border-t border-dark/5 pt-6 text-right relative">
+                             <i class="ph-fill ph-quotes text-5xl absolute left-0 top-6 text-dark/5 pointer-events-none transform -scale-x-100"></i>
+                            <div>
+                                <h4 class="font-syne font-bold text-dark">Tom Harris</h4>
+                                <span class="text-xs font-semibold text-dark/40 uppercase tracking-wider">Director, E-Comm Co.</span>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-lavender/50 flex items-center justify-center font-syne font-bold text-brand-accent">TH</div>
+                        </div>
+                    </div>
+                    <div class="w-[400px] bg-white p-8 rounded-3xl shadow-[0_10px_40px_rgba(0,0,0,0.03)] border border-dark/5 shrink-0">
+                        <p class="text-dark/80 text-lg mb-8 leading-relaxed font-medium italic">"Professional, avant-garde, and mathematically precise in their coding. A rare combination of high art and hardcore engineering."</p>
+                        <div class="flex items-center justify-end gap-4 border-t border-dark/5 pt-6 text-right relative">
+                             <i class="ph-fill ph-quotes text-5xl absolute left-0 top-6 text-dark/5 pointer-events-none transform -scale-x-100"></i>
+                            <div>
+                                <h4 class="font-syne font-bold text-dark">Maya Patel</h4>
+                                <span class="text-xs font-semibold text-dark/40 uppercase tracking-wider">Lead Architect, Web3 DAO</span>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-brand-accent/20 flex items-center justify-center font-syne font-bold text-brand-accent">MP</div>
+                        </div>
+                    </div>
+                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bold Energetic CTA -->
+    <section id="contact" class="py-12 md:py-24 px-6 md:px-12 bg-base">
+        <div class="max-w-7xl mx-auto rounded-[2.5rem] p-12 md:p-24 relative overflow-hidden isolate">
+            <!-- Vibrant Warm Gradient Background -->
+            <div class="absolute inset-0 bg-gradient-to-br from-[#FF7A59] via-[#FF8A65] to-[#E6A8D7] z-[-2]"></div>
+            
+            <!-- Texture overlay -->
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMDUiLz4KPC9zdmc+')] z-[-1] opacity-50 mix-blend-overlay"></div>
+
+            <div class="relative z-10 flex flex-col items-center text-center">
+                <span class="px-4 py-1.5 rounded-full bg-dark/10 backdrop-blur-md text-dark font-bold text-sm tracking-widest uppercase mb-8 border border-dark/10">Project Inquiries</span>
+                
+                <h2 class="font-syne font-bold text-5xl md:text-7xl lg:text-8xl tracking-tighter text-dark mb-8 drop-shadow-sm">
+                    Ready to scale<br>the unscalable?
+                </h2>
+                
+                <p class="text-dark/80 text-xl md:text-2xl font-medium max-w-2xl mb-12 drop-shadow-sm">
+                    Stop competing on features. Start competing on experience. Let's architect your unfair advantage.
+                </p>
+                
+                <a href="mailto:hello@lumina.agency" class="px-10 py-5 rounded-full bg-dark text-base text-xl font-bold hover:scale-105 hover:shadow-2xl transition-all duration-300 flex items-center gap-3 group">
+                    Initial Concept Call
+                    <div class="w-2 h-2 rounded-full bg-brand-accent group-hover:animate-ping"></div>
+                </a>
+            </div>
+            
+            <!-- Abstract decorative geometric cuts -->
+            <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-white/10 rounded-full blur-2xl"></div>
+            <div class="absolute -left-10 -top-10 w-40 h-40 bg-dark/5 rounded-full blur-xl"></div>
+        </div>
+    </section>
+
+    <!-- Clean Multi-Column Dark Footer -->
+    <footer class="bg-[#111111] text-base pt-24 pb-8 px-6 md:px-12 border-t border-dark">
+        <div class="max-w-7xl mx-auto flex flex-col gap-16">
+            
+            <!-- Top grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8">
+                
+                <!-- Branding / Manifesto -->
+                <div class="lg:col-span-5 flex flex-col gap-6">
+                    <a href="#" class="font-syne font-bold text-3xl tracking-tight text-base flex items-center gap-2">
+                        <span class="w-4 h-4 rounded-full bg-brand-accent"></span>
+                        Lumina.
+                    </a>
+                    <p class="text-base/60 text-lg leading-relaxed max-w-sm">
+                        An independent digital architecture firm. We reject the mundane, building web experiences that operate at the intersection of high utility and bold art.
+                    </p>
+                </div>
+
+                <!-- Links 1 -->
+                <div class="lg:col-span-2 flex flex-col gap-4">
+                    <h5 class="font-syne font-bold text-xl mb-2">Index</h5>
+                    <a href="#services" class="text-base/60 hover:text-brand-accent transition-colors w-fit">Services</a>
+                    <a href="#work" class="text-base/60 hover:text-brand-accent transition-colors w-fit">Selected Work</a>
+                    <a href="#studio" class="text-base/60 hover:text-brand-accent transition-colors w-fit">Studio Vision</a>
+                    <a href="#careers" class="text-base/60 hover:text-brand-accent transition-colors w-fit">Careers <span class="ml-2 text-xs py-0.5 px-2 bg-white/10 rounded-full text-white">Hiring</span></a>
+                </div>
+
+                <!-- Links 2 -->
+                <div class="lg:col-span-2 flex flex-col gap-4">
+                    <h5 class="font-syne font-bold text-xl mb-2">Social</h5>
+                    <a href="#" class="text-base/60 hover:text-brand-accent transition-colors w-fit">Twitter / X</a>
+                    <a href="#" class="text-base/60 hover:text-brand-accent transition-colors w-fit">LinkedIn</a>
+                    <a href="#" class="text-base/60 hover:text-brand-accent transition-colors w-fit">Awwwards</a>
+                    <a href="#" class="text-base/60 hover:text-brand-accent transition-colors w-fit">Dribbble</a>
+                </div>
+
+                <!-- Newsletter / Location -->
+                <div class="lg:col-span-3 flex flex-col gap-6">
+                    <h5 class="font-syne font-bold text-xl">The Subnet.</h5>
+                    <p class="text-base/60 text-sm">Our highly irregular dispatch on creative engineering, spatial web trends, and design philosophy.</p>
+                    <form class="flex gap-2 border-b border-base/20 pb-2 focus-within:border-brand-accent transition-colors">
+                        <input type="email" placeholder="Email Address" class="bg-transparent outline-none text-base w-full placeholder:text-base/30">
+                        <button type="button" class="text-brand-accent hover:text-peach transition-colors font-semibold uppercase tracking-wider text-sm">Join</button>
+                    </form>
+                    <div class="mt-4 flex items-center gap-2 text-base/40 text-sm">
+                        <i class="ph-fill ph-map-pin"></i>
+                        Based in London, Operating Globally.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Massive Footer Typography & Legal -->
+            <div class="pt-8 border-t border-base/10 flex flex-col md:flex-row items-center justify-between gap-6">
+                <!-- Massive Text -->
+                <div class="font-syne font-bold text-[10vw] leading-none text-base/5 select-none md:absolute md:left-1/2 md:-translate-x-1/2 md:-bottom-4 pointer-events-none tracking-tighter">
+                    LUMINA
+                </div>
+                
+                <div class="relative z-10 text-base/40 text-sm">
+                    &copy; 2024 Lumina Systems Ltd. All rights reserved.
+                </div>
+                
+                <div class="relative z-10 flex gap-6 text-base/40 text-sm">
+                    <a href="#" class="hover:text-base transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-base transition-colors">Terms of Service</a>
+                </div>
+            </div>
+            
+        </div>
+    </footer>
+
+</body>
+</html>
